@@ -1,13 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Outlet } from 'react-router';
 import { PrimeReactProvider } from '@primereact/ui/config';
 import './index.css'
 import App from './App.tsx'
+import aura from '@primeuix/themes/aura';
 
 const primereact = {
   theme: {
-    preset: 'Aura'
+    preset: aura
   },
   license: import.meta.env.VITE_PRIMEUI_LICENSE
 };
