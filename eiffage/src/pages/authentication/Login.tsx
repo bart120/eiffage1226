@@ -22,7 +22,8 @@ function Login() {
             <h1>Connexion</h1>
 
             <form className="form" onSubmit={handleSubmit}>
-                <InputMail label="Email" value={email} onChange={setEmail} />
+                <InputMail label="Email" value={email} onChange={setEmail}
+                    size={9} />
                 <div className="flex flex-wrap justify-center">
                     <IftaLabel>
                         <InputPassword id="password"

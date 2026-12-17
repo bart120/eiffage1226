@@ -5,14 +5,14 @@ import type { ChangeEvent } from "react";
 import { isMail } from "../../validators";
 import { Message } from "@primereact/ui/message";
 
-interface InputMailProps {
+interface InputMailProps extends Omit<React.ComponentProps<typeof InputText>, 'value' | 'onChange'> {
     label?: string;
     value: string;
     onChange: (value: string) => void;
 }
 
 
-function InputMail({ label, value, onChange }: InputMailProps) {
+function InputMail({ label, value, onChange, ...rest }: InputMailProps) {
 
     const showError = value !== '' && !isMail(value);
 
@@ -20,10 +20,12 @@ function InputMail({ label, value, onChange }: InputMailProps) {
         <div className="flex flex-wrap justify-center">
             <IftaLabel>
                 <InputText id="username"
+                    {...rest}
                     value={value}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
                     invalid={showError}
                     aria-invalid={showError}
+
                 />
                 <Label htmlFor="username">{label ?? 'Mail'}</Label>
             </IftaLabel>
