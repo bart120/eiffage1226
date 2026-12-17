@@ -4,17 +4,25 @@ import { InputText } from "@primereact/ui/inputtext";
 import { Label } from "@primereact/ui/label";
 import { Button } from "@primereact/ui/button";
 import { useState, type SubmitEvent } from "react";
+import { useAuth } from "../../core/auth/useAuth";
 import InputMail from "../../core/components/forms/InputMail";
 import { isMail } from "../../core/validators";
+import type { User } from "../../core/model/types";
 
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
+    const { login } = useAuth();
+
+
     const isFormValid = password != "" && email != "" && isMail(email);
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
+        //appel serveur
+        const obj: User = { email: email, name: "Bob" };
+        login(obj);
     };
 
     return (

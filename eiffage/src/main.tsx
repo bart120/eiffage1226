@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.tsx'
 import aura from '@primeuix/themes/aura';
 import './i18n';
+import { AuthProvider } from './core/auth/AuthProvider';
 
 const primereact = {
   theme: {
@@ -16,7 +17,9 @@ const primereact = {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <PrimeReactProvider {...primereact}>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </PrimeReactProvider>
   </StrictMode>,
 )

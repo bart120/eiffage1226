@@ -4,11 +4,13 @@ import { NavLink } from "react-router/internal/react-server-client";
 import { PATHS } from "../../routes/paths";
 import { useTranslation } from "react-i18next";
 import Language from "../Language";
+import { useAuth } from "../../auth/useAuth";
 
 function Header() {
 
     const { t } = useTranslation();
 
+    console.log("render header");
     return (
         <Toolbar.Root
             className="@container"
@@ -30,21 +32,35 @@ function Header() {
                         to={PATHS.STATION_ADD} as={NavLink}>
                         {t("charging-station.add")}
                     </Button>
-
                 </div>
             </Toolbar.Start>
             <Toolbar.End>
                 <div className="flex items-center gap-2">
-
-                    <Button variant="text" size="small" className="text-surface-0! hover:bg-surface-700!"
-                        to={PATHS.LOGIN} as={NavLink}>
-                        Se connecter
-                    </Button>
+                    <LogPanel />
                 </div>
                 <Language />
             </Toolbar.End>
         </Toolbar.Root>
     )
+}
+
+function LogPanel() {
+    const { user, logout } = useAuth();
+    console.log("render logpanel");
+    return (user ? (
+        <>
+            <span className="text-surface-0">Bonjour {user.name}</span>
+            <Button variant="text" size="small" className="text-surface-0! hover:bg-surface-700!"
+                onClick={logout}>
+                Se déconnecter
+            </Button>
+        </>
+    ) : (
+        <Button variant="text" size="small" className="text-surface-0! hover:bg-surface-700!"
+            to={PATHS.LOGIN} as={NavLink}>
+            Se connecter
+        </Button>
+    ));
 }
 
 export default Header;
