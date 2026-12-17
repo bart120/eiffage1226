@@ -1,17 +1,20 @@
 import { IftaLabel } from "@primereact/ui/iftalabel";
-import { InputPassword } from "@primereact/ui/inputpassword";
+import { InputPassword, type InputPasswordValueChangeEvent } from "@primereact/ui/inputpassword";
 import { InputText } from "@primereact/ui/inputtext";
 import { Label } from "@primereact/ui/label";
 import { Button } from "@primereact/ui/button";
-import type { SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
+import InputMail from "../../core/components/forms/InputMail";
+import { isMail } from "../../core/validators";
 
 function Login() {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
-    const isFormValid = false;
+    const isFormValid = password != "" && email != "" && isMail(email);
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-
     };
 
     return (
@@ -19,21 +22,21 @@ function Login() {
             <h1>Connexion</h1>
 
             <form className="form" onSubmit={handleSubmit}>
+                <InputMail label="Email" value={email} onChange={setEmail} />
                 <div className="flex flex-wrap justify-center">
                     <IftaLabel>
-                        <InputText id="username" />
-                        <Label htmlFor="username">Mail</Label>
-                    </IftaLabel>
-                </div>
-                <div className="flex flex-wrap justify-center">
-                    <IftaLabel>
-                        <InputPassword id="password" />
+                        <InputPassword id="password"
+                            value={password}
+                            onValueChange={(e: InputPasswordValueChangeEvent) => setPassword(e.value ?? '')}
+                        />
                         <Label htmlFor="password">Mot de passe</Label>
+
                     </IftaLabel>
                 </div>
                 <div className="flex flex-wrap justify-center">
-                    <Button type="submit" disabled={false}>Connexion</Button>
+                    <Button type="submit" disabled={!isFormValid}>Connexion</Button>
                 </div>
+
             </form>
         </>
     )
