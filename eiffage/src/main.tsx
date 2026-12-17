@@ -4,6 +4,7 @@ import { PrimeReactProvider } from '@primereact/ui/config';
 import './index.css'
 import App from './App.tsx'
 import aura from '@primeuix/themes/aura';
+import './i18n';
 
 const primereact = {
   theme: {

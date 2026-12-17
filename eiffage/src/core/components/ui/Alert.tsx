@@ -1,10 +1,15 @@
 import { Message } from "@primereact/ui/message";
 
-function Alert({ children }: { children?: React.ReactNode }) {
+interface AlertProps {
+    severity?: 'info' | 'warn' | 'error' | 'success';
+    children?: React.ReactNode;
+}
+
+function Alert({ children, severity = 'warn' }: AlertProps) {
 
     return (
         <>
-            <Message.Root severity="warn">
+            <Message.Root severity={severity}>
                 <Message.Content>
                     <Message.Icon />
                     <Message.Text>{children}</Message.Text>

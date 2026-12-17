@@ -1,0 +1,15 @@
+{
+    "home": "Accueil",
+    "charging-station": {
+        "title": "Bornes de recharge",
+        "connector": "Connecteur",
+        "add": "Ajouter une borne"
+    },
+    "auth": {
+        "login": "Connexion",
+        "logout": "Déconnexion"
+    },
+    "comp": {
+        "email-invalid": "Email invalide"
+    }
+}

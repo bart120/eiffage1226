@@ -1,0 +1,15 @@
+{
+    "home": "Home",
+    "charging-station": {
+        "title": "Charging Stations",
+        "connector": "Connector",
+        "add": "Add a Station"
+    },
+    "auth": {
+        "login": "Login",
+        "logout": "Logout"
+    },
+    "comp": {
+        "email-invalid": "Invalid Email"
+    }
+}
