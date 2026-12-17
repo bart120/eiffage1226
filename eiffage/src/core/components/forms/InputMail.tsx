@@ -4,6 +4,7 @@ import { Label } from "@primereact/ui/label";
 import type { ChangeEvent } from "react";
 import { isMail } from "../../validators";
 import { Message } from "@primereact/ui/message";
+import Alert from "../ui/Alert";
 
 interface InputMailProps extends Omit<React.ComponentProps<typeof InputText>, 'value' | 'onChange'> {
     label?: string;
@@ -29,13 +30,7 @@ function InputMail({ label, value, onChange, ...rest }: InputMailProps) {
                 />
                 <Label htmlFor="username">{label ?? 'Mail'}</Label>
             </IftaLabel>
-            {showError && <Message.Root severity="warn">
-                <Message.Content>
-                    <Message.Icon />
-                    <Message.Text>Email invalide</Message.Text>
-                    <Message.Close></Message.Close>
-                </Message.Content>
-            </Message.Root>}
+            {showError && <Alert>Email invalide</Alert>}
         </div>
     );
 }
