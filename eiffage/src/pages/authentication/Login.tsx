@@ -20,9 +20,7 @@ function Login() {
 
     if (user) {
         const state = location.state as { from?: string } | null;
-        return <Navigate to={state?.from ?? PATHS.HOME
-
-        } replace />;
+        return <Navigate to={state?.from ?? PATHS.HOME} replace />;
     }
 
 
