@@ -8,12 +8,22 @@ import { useAuth } from "../../core/auth/useAuth";
 import InputMail from "../../core/components/forms/InputMail";
 import { isMail } from "../../core/validators";
 import type { User } from "../../core/model/types";
+import { Navigate, useLocation } from "react-router";
+import { PATHS } from "../../core/routes/paths";
 
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    const { login } = useAuth();
+    const { login, user } = useAuth();
+    const location = useLocation();
+
+    if (user) {
+        const state = location.state as { from?: string } | null;
+        return <Navigate to={state?.from ?? PATHS.HOME
+
+        } replace />;
+    }
 
 
     const isFormValid = password != "" && email != "" && isMail(email);
